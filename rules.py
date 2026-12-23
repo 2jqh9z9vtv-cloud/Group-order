@@ -21,7 +21,7 @@ def order_status(total_sar):
     """Return 'ready' when the total meets SAR 100; otherwise return 'on_hold'."""
     if not isinstance(total_sar, (int, float)) or isinstance(total_sar, bool):
         return "on_hold"
-    return "ready" if total_sar >= MIN_TOTAL_SAR else "on_hold"
+    return "ready" if total_sar > MIN_TOTAL_SAR else "on_hold"
 
 
 def split_delivery_cost(delivery_cost, people):
