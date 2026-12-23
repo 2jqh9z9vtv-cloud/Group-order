@@ -18,7 +18,7 @@ Group Order helps 2–6 people create one shared order, checks that the combined
 |---|---|
 | Rozana Al-Khuraiji | Product Owner |
 | Shams Al-Tuwaijri | Software Developer |
-| Rival Al-Jarallah | QA Tester |
+| Refal Al-Jarallah | QA Tester |
 | Lama Al-Tuwaijri | QA Engineer |
 
 ## Run the tests
