@@ -1,7 +1,7 @@
 # Group Order — Smart Group Ordering System
 
 ## About
-Group Order helps 2–6 people create one shared order, checks that the combined total is at least SAR 100, and splits the delivery fee equally.
+Group Order helps friends and classmates (2–6 people) share one order, checks that the total is at least SAR 100, and splits the delivery cost equally.
 
 ## How to use it
 1. Enter the number of participants and the combined order total in SAR.

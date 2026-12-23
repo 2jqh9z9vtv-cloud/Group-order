@@ -4,29 +4,40 @@
 **B. Group Order**
 
 ## 1.1 Problem statement
-People who want to place one shared order need a reliable way to check whether the group meets the ordering rules. This occurs when friends or classmates combine purchases and when a participant leaves before the order is submitted. The system enforces a group size of 2–6 people and a minimum combined order value of SAR 100. The measurable goal is to correctly accept or reject the defined boundary cases and show the correct order status.
+| Part | Answer |
+|---|---|
+| User | Friends and classmates who place one shared order |
+| Problem | The total falls under SAR 100, especially when someone leaves, and the group does not notice |
+| When and where | While collecting everyone's items, before the order is sent, at school or at home |
+| Evidence | _Team to add a real observation (for example, how many shared orders failed last month)_ |
+| Goal (a number) | Zero orders under SAR 100 marked as ready |
+
+**Problem statement:** Friends and classmates who place one shared order sometimes do not notice that the total has fallen under SAR 100, especially when someone leaves. This happens while they collect items, before the order is sent. Our goal is zero orders under SAR 100 marked as ready.
 
 ## 1.2 Requirements
-### Functional requirements
-1. The system shall allow an order only when the group contains between 2 and 6 people.
-2. The system shall allow an order only when the combined total is at least SAR 100.
-3. The system shall change the order status to `on_hold` if the total falls below SAR 100 after a participant leaves.
-
-### Non-functional requirements
-1. The rules check shall return a result in under 1 second for a single order.
-2. The system shall display delivery shares rounded to 2 decimal places.
+| Type | Requirement |
+|---|---|
+| Functional | The system accepts an order only when the group has 2 to 6 people. |
+| Functional | The system accepts an order only when the total is at least SAR 100. |
+| Functional (special rule) | The system puts the order on hold if someone leaves and the total drops below SAR 100. |
+| Non-functional | A rules check returns a result in under 1 second. |
+| Non-functional | Each delivery share is rounded to 2 decimal places. |
 
 ## 1.3 User stories
-1. **Given** a group has 2–6 people, **When** its total is SAR 100 or more, **Then** the system accepts the order.
-2. **Given** a group has fewer than 2 people or more than 6, **When** it tries to create an order, **Then** the system rejects it.
-3. **Given** an order was valid, **When** a participant leaves and the total becomes SAR 99.99, **Then** the system changes the status to `on_hold`.
+| # | As a ... I want ... so that ... | Given | When | Then |
+|---|---|---|---|---|
+| 1 | As a group member, I want to create a shared order so that we can order together | 3 people and a total of SAR 120 | I create the order | The system accepts it |
+| 2 | As a group member, I want the order held if the total drops so that we do not send a small order | A ready order | Someone leaves and the total becomes SAR 99.99 | The status is `on_hold` |
+| 3 | As a group member, I want the size limit checked so that the group stays manageable | The group has 7 people | I try to create the order | The system says no |
 
 ## 1.4 Modules and contract
-- `rules.py`: validates participant count and order total, determines order status, and splits delivery fees.
-- `test_rules.py`: runs boundary and special-case tests against the rules.
-- `README.md`: explains the product, usage, contribution workflow, and team roles.
+| Module | Does | Does not |
+|---|---|---|
+| rules.py | Checks group size and total, gives order status, splits delivery | Store orders or show messages |
+| order_manager (design only) | Creates an order and updates it when someone leaves | Decide the business rules |
+| notifications (design only) | Tells members the order status | Change the order |
 
-### Function contract: `can_create(people, total_sar)`
-- **Input:** `people` is an integer participant count; `total_sar` is a numeric combined total in SAR.
-- **Output:** Boolean — `True` if people is 2–6 and total is at least 100; otherwise `False`.
-- **Invalid input:** non-integer people values, Boolean values, or non-numeric totals return `False`.
+**Contract: `order_status(total_sar)`**
+- Input: order total in SAR (a number)
+- Output: `"ready"` if the total is at least 100, otherwise `"on_hold"`
+- If input is wrong: returns `"on_hold"`
